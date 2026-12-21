@@ -5,7 +5,7 @@ function addPage(name, el, render) {
   pages.set(name, { el, render });
 }
 
-const SLIDE_MS = 300;
+const SLIDE_MS = 100;
 
 function pushPage(name, params) {
   const p = pages.get(name);

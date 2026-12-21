@@ -2,61 +2,55 @@
   const homePage = document.createElement("div");
   homePage.className = "homePage";
   homePage.innerHTML = `
-  <div class="page-wrap">
-    <header class="top">
-      <div class="bar">
-        <div class="brand">
-          Myfanmeet
-        </div>
-        <div class="btn-group">
-          <button class="icon-btn" id="settings" aria-label="Settings">
-            ${ICON_SETTINGS}
-          </button>
-          <button class="my-av" id="myProfile" aria-label="My profile">
-            ${initials("Oliver Smith")}
-          </button> 
-        </div>
+<div class="page-wrap">
+  <header class="top">
+    <div class="bar">
+      <div class="brand">
+        Myfanmeet
       </div>
-    </header>
-    <main>
-      <div class="main-row">
-        <div class="msg-row">
-          <div id="msgs">
-            <div class="av" style="background:#26c6da">
-            EW
-            <span class="unread-badge">3</span>
-            </div>
-            <div class="av" style="background:#26c61a">
-            HS
-            <span class="unread-badge">99</span>
-           </div>
-          </div>
-          <button id="msgExpand" class="msg-arrow" aria-label="">›</button>
-        </div>
-      </div>
-      <div class="main-row">
-        <div class="search">
-          <label class="field">
-            ${ICON_SEARCH}
-            <input id="querySearching" type="search" placeholder="Search..." autocomplete="off" />
-          </label>
-          <button class="icon-btn" id="searchFilter" aria-label="">
-          ${ICON_FILTER_SLIDERS}
+      <div class="btn-group">
+        <button class="icon-btn" id="settings" aria-label="Settings">
+          ${ICON_SETTINGS}
         </button>
-        </div>
-        <div id="listPeople"></div>
+        <button class="my-av" id="myProfile" aria-label="My profile">
+          ${initials("Oliver Smith")}
+        </button> 
       </div>
-    </main>
-  </div>
-  <button class="fab fab-shorts" id="fabShorts" aria-label="Shorts">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <rect x="6" y="2" width="12" height="20" rx="3"/>
-      <path d="M10.5 9.5v5l4-2.5z" fill="currentColor"/>
-    </svg>
-  </button>
-  <button class="fab fab-play" id="fabPlay" aria-label="Play">
-    ${ICON_PLAY_OUTLINE}
-  </button>
+    </div>
+  </header>
+  <main>
+    <div class="main-row">
+      <div class="msg-row">
+        <div id="msgs">
+          <div class="av" style="background:#26c6da">
+          EW
+          <span class="unread-badge">3</span>
+          </div>
+          <div class="av" style="background:#26c61a">
+          HS
+          <span class="unread-badge">99</span>
+         </div>
+        </div>
+        <button id="msgExpand" class="msg-arrow" aria-label="">›</button>
+      </>
+    </div>
+    <div class="main-row">
+      <div class="search">
+        <label class="field">
+          ${ICON_SEARCH}
+          <input id="querySearching" type="search" placeholder="Search..." autocomplete="off" />
+        </label>
+        <button class="icon-btn" id="searchFilter" aria-label="">
+        ${ICON_FILTER_SLIDERS}
+      </button>
+      </div>
+      <div id="listPeople"></div>
+    </div>
+  </main>
+</div>
+<button class="fab fab-play" id="fabPlay" aria-label="Play">
+  ${ICON_PLAY_OUTLINE}
+</button>
 `;
 
   homePage.style.setProperty("--z-fab", MAX_Z_INDEX - 1);
@@ -144,70 +138,33 @@
     let c = COLORS[i % COLORS.length];
 
     return `
-  <div class="row ${me ? "me" : ""}${!me && p.name === openName ? " open" : ""}" data-name="${esc(p.name)}">
-    <div class="profile">
-      <div class="av-group">
-        <div class="av" style="background:${c}">
-          ${initials(p.name)}${p.on || me ? (p.callWith ? "" : "<i></i>") : ""}
-          
-        </div>
-        ${
-          p.callWith
-            ? `<div class="call-av" style="background:${callColor(p.callWith)}" title="${esc(p.callWith)}">
-          ${initials(p.callWith)}
-        </div>`
-            : ``
-        }   
+<div class="row ${me ? "me" : ""}${!me && p.name === openName ? " open" : ""}" data-name="${esc(p.name)}">
+  <div class="profile">
+    <div class="av-group">
+      <div class="av" style="background:${c}">
+        ${initials(p.name)}${p.on || me ? (p.callWith ? "" : "<i></i>") : ""}      
       </div>
-      <div class="info">
-        <div class="name">
-         ${esc(p.name)}${me ? `<span class="tag">Me</span>` : ""}
-         ${p.star ? `<span class="star-badge">${ICON_STAR}</span>` : ""}
-          ${p.category ? `<span class="cat" data-cat="${esc(p.category)}">${esc(p.category)}</span>` : ""}
-        </div>
-        <div class="sub">
-          ${ICON_PIN}${esc(p.country)} · ${esc(p.region)}
-        </div>
-      </div>
-      ${me ? `<button class="icon-btn" type="button" aria-label="알림">${ICON_BELL}</button>` : ""}
+      ${
+        p.callWith
+          ? `<div class="call-av" style="background:${callColor(p.callWith)}" title="${esc(p.callWith)}">
+        ${initials(p.callWith)}
+      </div>`
+          : ``
+      }   
     </div>
-    ${
-      me
-        ? ""
-        : `
-      <div class="actions-wrap">
-        <div class="actions">
-          <button class="icon-btn dark" data-action="${ACTION_STAR}" type="button" aria-label="">
-            ${ICON_STAR}${p.stars ? `<span class="badge-info">${p.stars}</span>` : ""}
-          </button>
-          <button class="icon-btn dark" data-action="${ACTION_GIFT}" type="button" aria-label="">
-            ${ICON_GIFT}
-          </button>
-          <button class="icon-btn dark badge" data-action="${ACTION_MSG}" type="button" aria-label="">
-            ${ICON_MAIL}${p.unread ? `<span class="badge">${p.unread}</span>` : ""}
-          </button>
-          <div class="play-wrap">
-            <button class="icon-btn dark" data-action="${ACTION_PLAY}" type="button" aria-label="">
-              ${ICON_PLAY_OUTLINE}${p.live ? `<span class="badge">ON</span>` : ""}
-            </button>
-            ${
-              p.price != null
-                ? `
-            <div class="play-meta">
-              <b>${p.price} P/min</b>
-              <span>${p.waiting || 0} Waiting</span>
-            </div>`
-                : ""
-            }
-          </div>    
-          <button class="icon-btn dark" data-action="${ACTION_USER}" type="button" aria-label="">
-            ${ICON_USER}
-          </button>
-        </div>
+    <div class="info">
+      <div class="name">
+        ${esc(p.name)}${me ? `<span class="tag">Me</span>` : ""}
+        ${p.star ? `<span class="star-badge">${ICON_STAR}</span>` : ""}
+        ${p.category ? `<span class="cat" data-cat="${esc(p.category)}">${esc(p.category)}</span>` : ""}
       </div>
-      `
-    }
+      <div class="sub">
+        ${ICON_PIN}${esc(p.country)} · ${esc(p.region)}
+      </div>
+    </div>
+    ${me ? `<button class="icon-btn" type="button" aria-label="알림">${ICON_BELL}</button>` : ""}
   </div>
+</div>
   
 `;
   }
@@ -253,42 +210,7 @@
     if (!row || row.classList.contains("me")) return;
     const name = row.dataset.name;
 
-    // actions 버튼 클릭
-    const btn = e.target.closest("[data-action]");
-    if (btn) {
-      //console.log(btn.dataset.action, name);
-      const action = btn.dataset.action;
-
-      if (action == ACTION_STAR) {
-        toast("Star to " + name);
-      }
-      if (action == ACTION_GIFT) {
-        toast("Gift to " + name);
-      }
-      if (action == ACTION_PLAY) {
-        toast("Play for " + name);
-
-        pushPage("play", name);
-      }
-      if (action == ACTION_MSG) {
-        toast("Message to " + name);
-
-        pushPage("messages", name);
-      }
-      if (action == ACTION_USER) {
-        toast(name + "'s profile");
-
-        pushPage("profile", name);
-      }
-      return;
-    }
-
-    // profile 클릭 → 열기/닫기
-    if (!e.target.closest(".profile")) return;
-    openName = openName === name ? null : name;
-    homePage.querySelectorAll("#listPeople .row").forEach(function (r) {
-      r.classList.toggle("open", r.dataset.name === openName);
-    });
+    toast(name + "'s stream")
   });
   homePage
     .querySelector(".homePage #fabPlay")
@@ -296,12 +218,17 @@
       toast("Play");
       // pushPage("play"); // 이동할 페이지가 정해지면 활성화
     });
-  homePage
-    .querySelector(".homePage #fabShorts")
-    .addEventListener("click", function () {
-      toast("Shorts");
-      // pushPage("shorts");
-    });
+  homePage.querySelector("#listPeople").addEventListener("click", function (e) {
+    const av = e.target.closest(".av-group");
+    if (!av) return;
+    const row = av.closest(".row");
+    if (!row || row.classList.contains("me")) return;
+
+    const name = row.dataset.name;
+    
+    toast(name + "'s profile");
+    pushPage("profile", name);
+  });
 
   addPage("home", homePage, homeRender);
 })();

@@ -423,67 +423,6 @@
   height: 12px;
   flex: none;
 }
-.homePage #listPeople .row .actions {
-  width: 100%;
-  display: flex;
-  gap: 8px;
-
-  align-items: center;
-  justify-content: space-between;
-}
-.homePage #listPeople .row .actions-wrap {
-  width: 100%;
-  background: #313131;
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.25s ease;
-}
-.homePage #listPeople .row.open .actions-wrap {
-  grid-template-rows: 1fr;
-}
-.homePage #listPeople .row .actions-wrap > .actions {
-  overflow: hidden;
-  min-height: 0;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  padding: 0px var(--padding-x);
-}
-.homePage #listPeople .row.open .actions-wrap > .actions {
-  opacity: 1;
-}
-.homePage #listPeople .actions { align-items: flex-start; }
-.homePage #listPeople .play-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 4px;
-  width: 120px;
-}
-
-/* 버튼은 절대 줄어들지 않게 */
-.homePage #listPeople .play-wrap .icon-btn {
-  flex: 0 0 auto;
-}
-
-/* 텍스트 영역: 남은 공간만 쓰고 넘치면 자르기 */
-.homePage #listPeople .play-meta {
-  flex: 1 1 0;
-  min-width: 0;          /* 이게 핵심: 없으면 ellipsis가 안 먹어요 */
-  display: flex;
-  flex-direction: column;
-  font-size: 11px;
-  line-height: 1.2;
-  color: #fff;
-}
-
-.homePage #listPeople .play-meta b,
-.homePage #listPeople .play-meta span {
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
 
 .homePage #listPeople .play-meta span {
   color: #9aa4a8;

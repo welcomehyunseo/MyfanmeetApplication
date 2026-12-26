@@ -1,77 +1,98 @@
-(function () {
-  var PROFILE = {
-    username: "hello12345",
-    name: "안녕12345",
-    posts: 0,
-    followers: 60,
-    following: 81,
-    color: "#5e3ebc",
-  };
+// ===== 1. Sample data =====
+const users = {
+  Mina: { region: "🇰🇷 Seoul, Korea", status: "online", stars: 12800 },
+  Yuki: { region: "🇯🇵 Tokyo, Japan", status: "busy", stars: 9400 },
+  Lina: { region: "🇹🇭 Bangkok, Thailand", status: "offline", stars: 7100 },
+};
+const posts = [
+  { date: "Dec 25", text: "Merry Christmas! Thank you for spending the holiday with me 🎄" },
+  { date: "Dec 20", text: "Rehearsal for the year-end stage is going well." },
+  { date: "Dec 14", text: "What song should I sing at our next fan meeting?" },
+];
+const mediaColors = ["#b3202e", "#4d6274", "#3b1c8c", "#0d3b66", "#e2587a", "#2f5d46"];
 
-  const profilePage = document.createElement("div");
-  profilePage.className = "page-wrap profilePage";
-  profilePage.innerHTML = `
-  <header class="ptop">
-    <button class="icon-btn" id="profileBack" aria-label="Back">${ICON_BACK}</button>
-    <h1 class="ptitle">${esc(PROFILE.username)}</h1>
-    <div class="pright">
-      <button class="icon-btn" id="profileBell" aria-label="Notifications">${ICON_BELL}</button>
-      <button class="icon-btn" id="profileMore" aria-label="More">${ICON_MORE}</button>
-    </div>
-  </header>
+const $ = (id) => document.getElementById(id);
+const requested = new URLSearchParams(location.search).get("name");
+const name = Object.hasOwn(users, requested) ? requested : "Mina";
+const user = users[name];
 
-  <section class="phead">
-    <div class="pav" style="background:${PROFILE.color}">${initials(PROFILE.username)}</div>
-    <div class="pinfo">
-      <div class="pname">${esc(PROFILE.name)}</div>
-      <div class="pstats">
-        <div><b>${PROFILE.posts}</b><span>posts</span></div>
-        <div><b>${PROFILE.followers}</b><span>followers</span></div>
-        <div><b>${PROFILE.following}</b><span>following</span></div>
-      </div>
-    </div>
-  </section>
+// ===== 2. Fill the page =====
+document.title = `${name} | myfanmeet.com`;
+$("userName").textContent = name;
+$("userRegion").textContent = user.region;
+$("userPhoto").textContent = name[0];
+$("bio").textContent = `Hi, I'm ${name}! Welcome to my page. I love singing, chatting with fans and sharing my daily life. I usually go live on weekend evenings, so come and say hello. Leave me a message about what you'd like to talk about at our next fan meeting. See you soon!`;
+$("postCount").textContent = posts.length;
+$("mediaCount").textContent = mediaColors.length;
+$("postTab").textContent = `${posts.length} Posts`;
+$("mediaTab").textContent = `${mediaColors.length} Media`;
+$("posts").innerHTML = posts
+  .map((p) => `<article class="post"><small>${p.date}</small><p>${p.text}</p></article>`)
+  .join("");
+$("media").innerHTML = mediaColors
+  .map((color, i) => `<div style="background:${color}">${i + 1}</div>`)
+  .join("");
 
-  <div class="pbtns">
-    <button class="pbtn" data-a="Following">Following ${ICON_CHEVRON_DOWN}</button>
-    <button class="pbtn" data-a="Message">Message</button>
-    <button class="pbtn sq" data-a="Add" aria-label="Add">${ICON_ADD_USER}</button>
-  </div>
+// ===== 3. Buttons =====
+$("more").onclick = () => {
+  const isClamped = $("bio").classList.toggle("clamped");
+  $("more").textContent = isClamped ? "More" : "Less";
+  $("more").setAttribute("aria-expanded", !isClamped);
+};
 
-  <nav class="ptabs">
-    <button class="ptab on" data-tab="grid" aria-label="Posts">${ICON_GRID}</button>
-    <button class="ptab" data-tab="tagged" aria-label="Tagged">${ICON_TAGGED}</button>
-  </nav>
+let isStarred = false;
+function showStars() {
+  $("starCount").textContent = (user.stars + Number(isStarred)).toLocaleString("en-US");
+  $("star").setAttribute("aria-pressed", isStarred);
+}
+$("star").onclick = () => {
+  isStarred = !isStarred;
+  showStars();
+};
+showStars();
 
-  <section class="pempty">
-    <div class="pcam">${ICON_CAMERA}</div>
-    <div class="ptext">No posts yet</div>
-  </section>
-`;
+document.querySelectorAll("[data-action]").forEach((button) => {
+  button.onclick = () => alert(`${button.dataset.action}: coming soon`);
+});
 
-  function profileRender(name) {}
+$("meet").onclick = () => {
+  if (user.status === "online") location.href = `../call.html?name=${encodeURIComponent(name)}`;
+  else alert(`${name} is not available right now.`);
+};
 
-  // 이벤트
-  var $p = (s) => profilePage.querySelector(s);
+$("share").onclick = async () => {
+  try {
+    if (navigator.share) await navigator.share({ title: name, url: location.href });
+    else {
+      await navigator.clipboard.writeText(location.href);
+      alert("Link copied");
+    }
+  } catch (e) {} // the user closed the share window
+};
 
-  $p("#profileBack").addEventListener("click", function () {
-    popPage();
-  });
+function showTab(tab) {
+  ["post", "media"].forEach((t) => $(`${t}Tab`).setAttribute("aria-pressed", t === tab));
+  $("posts").hidden = tab !== "post";
+  $("media").hidden = tab !== "media";
+}
+$("postTab").onclick = () => showTab("post");
+$("mediaTab").onclick = () => showTab("media");
 
-  profilePage.querySelectorAll(".ptab").forEach(function (t) {
-    t.addEventListener("click", function () {
-      profilePage.querySelectorAll(".ptab").forEach(function (x) {
-        x.classList.remove("on");
-      });
-      t.classList.add("on");
-    });
-  });
-
-  profilePage.querySelectorAll(".pbtn").forEach(function (b) {
-    b.addEventListener("click", function () {
-      toast(b.dataset.a);
-    });
-  });
-
-  addPage("profile", profilePage, profileRender);
-})();
+// ===== 4. Theme (shared with the home page) =====
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  $("theme").textContent = theme === "dark" ? "☀️" : "🌙";
+  $("theme").setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+}
+let saved;
+try {
+  saved = localStorage.getItem("theme");
+} catch (e) {}
+setTheme(saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+$("theme").onclick = () => {
+  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(theme);
+  try {
+    localStorage.setItem("theme", theme);
+  } catch (e) {}
+};

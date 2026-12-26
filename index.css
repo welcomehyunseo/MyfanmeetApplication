@@ -142,7 +142,7 @@ main {
 }
 .card {
   break-inside: avoid;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 .photo {
   display: flex;
@@ -159,9 +159,8 @@ main {
 .meta {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 3px;
-  padding: 4px 6px;
+  gap: 3px;
+  padding: 3px 3px;
   font-size: 13px;
   color: var(--mute);
 }

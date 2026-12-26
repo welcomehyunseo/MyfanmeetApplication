@@ -25,15 +25,14 @@
           type="search"
           placeholder="Search artists, fan meetings"
           aria-label="Search"
-        /><button class="pill" id="filter" aria-expanded="false">⚙ Filter</button>
+        />
+        <button class="pill" id="filter" aria-expanded="false">⚙ Filter</button>
       </div>
       <div class="wrap chips" id="chips"></div>
     </div>
     <main class="wrap">
       <div class="grid" id="grid"></div>
-      <p class="empty" id="empty" hidden>
-        No results found. Try a different search term.
-      </p>
+      <p class="empty" id="empty" hidden>No results found.</p>
     </main>
     <script>
       // [title, category, height/width ratio, color 1, color 2, image URL (optional)]
@@ -51,34 +50,57 @@
         ["Season's Greetings", "Photoshoot", 1.2, "#355c9a", "#d7a9e3"],
         ["Encore Stage", "Concert", 1.05, "#8a1538", "#ff6a3d"],
       ];
+
       const $ = (id) => document.getElementById(id);
-      let cat = "All";
-      data.forEach(([t, c, r, a, b, src]) => {
-        const el = document.createElement("article");
-        el.className = "card";
-        el.dataset.t = t + " " + c;
-        el.dataset.c = c;
-        el.innerHTML = `<div class="photo" style="aspect-ratio:1/${r};background:${src ? `url('${src}') center/cover` : `linear-gradient(160deg,${a},${b})`}">${t}</div><div class="meta"><span>${c}</span><button aria-label="Save ${t}" aria-pressed="false">♥</button></div>`;
-        el.querySelector("button").onclick = (e) =>
-          e.target.setAttribute(
-            "aria-pressed",
-            e.target.getAttribute("aria-pressed") !== "true",
-          );
-        $("grid").append(el);
-      });
+      const root = document.documentElement;
+
+      const categories = ["All", "Fan Meeting", "Concert", "Photoshoot"];
+      let cat = "All"; // short for category: default when the page loads
+
+      data.forEach(
+        ([title, category, ratio, startColor, endColor, imageUrl]) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.dataset.searchText = title + " " + category;
+          card.dataset.category = category;
+
+          const background = imageUrl
+            ? `url('${imageUrl}') center/cover`
+            : `linear-gradient(160deg, ${startColor}, ${endColor})`;
+
+          card.innerHTML = `
+<div class="photo" style="aspect-ratio:1/${ratio}; background:${background}">${title}</div>
+<div class="meta">
+  <span>${category}</span>
+  <button aria-label="Save ${title}" aria-pressed="false">♥</button>
+</div>
+          `;
+
+          const saveButton = card.querySelector("button");
+          saveButton.onclick = () => {
+            const isSaved = saveButton.getAttribute("aria-pressed") === "true";
+            saveButton.setAttribute("aria-pressed", !isSaved);
+          };
+
+          $("grid").append(card);
+        },
+      );
       function apply() {
-        const q = $("q").value.trim().toLowerCase();
-        let n = 0;
-        document.querySelectorAll(".card").forEach((el) => {
-          const ok =
-            (cat === "All" || el.dataset.c === cat) &&
-            el.dataset.t.toLowerCase().includes(q);
-          el.hidden = !ok;
-          if (ok) n++;
+        const query = $("q").value.trim().toLowerCase();
+        let visibleCount = 0;
+
+        document.querySelectorAll(".card").forEach((card) => {
+          const isVisible =
+            (cat === "All" || card.dataset.category === cat) &&
+            card.dataset.searchText.toLowerCase().includes(query);
+
+          card.hidden = !isVisible;
+          if (isVisible) visibleCount++;
         });
-        $("empty").hidden = n > 0;
+
+        $("empty").hidden = visibleCount > 0;
       }
-      ["All", "Fan Meeting", "Concert", "Photoshoot"].forEach((c) => {
+      categories.forEach((c) => {
         const b = document.createElement("button");
         b.textContent = c;
         b.setAttribute("aria-pressed", c === cat);
@@ -91,7 +113,6 @@
         };
         $("chips").append(b);
       });
-      const root = document.documentElement;
       function setTheme(t) {
         root.dataset.theme = t;
         const dark = t === "dark";
@@ -101,12 +122,13 @@
           dark ? "Switch to light mode" : "Switch to dark mode",
         );
       }
-      let saved;
+
+      let myTheme;
       try {
-        saved = localStorage.getItem("theme");
+        myTheme = localStorage.getItem("theme");
       } catch (e) {}
       setTheme(
-        saved ||
+        myTheme ||
           root.dataset.theme ||
           (matchMedia("(prefers-color-scheme: dark)").matches
             ? "dark"
@@ -119,6 +141,7 @@
           localStorage.setItem("theme", t);
         } catch (e) {}
       };
+
       $("q").oninput = apply;
       $("filter").onclick = () =>
         $("filter").setAttribute(

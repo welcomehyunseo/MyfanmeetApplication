@@ -18,7 +18,12 @@ const bios = [
   "Dancer by day, night owl by night. Tell me about your day when we meet. I love hearing your stories.",
   "Coffee, music and travel make me happy. Recommend me your favorite song at our next fan meeting!",
   "I'm practicing hard for my next stage. Your messages give me so much energy. Thank you for being here!",
+  "I started sharing short acoustic covers a few years ago, and somehow that turned into the best community I've ever been part of. On quiet nights I love reading your long notes, trying new harmonies, and planning setlists for our next online fan meet.",
+  "Between late-night choreography rehearsals, iced oat lattes, and packing way too many outfits for short trips, my schedule is always a little chaotic. Whenever we get on a call, bring me your weirdest food opinions, book recommendations, or whatever made you smile this week.",
+  "Music has always been how I process big changes, and performing live feels like opening a window in a stuffy room. If you're catching up on past streams or saving up questions for the next session, don't hold back—I genuinely love hearing how everyone is doing.",
+  "Backstage stories, voice memos I probably shouldn't save, film photos from cities I barely knew how to pronounce—that's usually what lives in my camera roll. Thanks for sticking around through every era and cheering even when rehearsals get messy.",
 ];
+
 const postTexts = [
   "Thank you for spending the holiday with me 🎄",
   "Rehearsal is going really well today.",
@@ -100,11 +105,32 @@ $("posts").onclick = (e) => {
     $("share").click(); // same as the profile share button
   }
 };
-$("more").onclick = () => {
-  const isClamped = $("bio").classList.toggle("clamped");
-  $("more").textContent = isClamped ? "More" : "Less";
-  $("more").setAttribute("aria-expanded", !isClamped);
+
+const bioEl = $("bio");
+const moreBtn = $("more");
+
+function syncBioClamp() {
+  bioEl.classList.remove("clamped");
+  const fullHeight = bioEl.scrollHeight;
+
+  bioEl.classList.add("clamped");
+  const clampedHeight = bioEl.clientHeight;
+
+  const isOverflowing = fullHeight > clampedHeight + 1;
+  moreBtn.hidden = !isOverflowing;
+  moreBtn.setAttribute("aria-expanded", "false");
+  moreBtn.textContent = "More";
+}
+
+moreBtn.onclick = () => {
+  const isClamped = bioEl.classList.toggle("clamped");
+  moreBtn.textContent = isClamped ? "More" : "Less";
+  moreBtn.setAttribute("aria-expanded", !isClamped);
 };
+
+window.addEventListener("load", syncBioClamp);
+requestAnimationFrame(syncBioClamp);
+window.addEventListener("resize", syncBioClamp);
 
 let isStarred = false;
 function showStars() {

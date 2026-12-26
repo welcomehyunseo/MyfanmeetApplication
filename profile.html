@@ -28,43 +28,48 @@
     </header>
 
     <main class="wrap page">
-      <!-- Photo and introduction -->
-      <section class="intro">
-        <div class="user-photo" id="userPhoto"></div>
+      <!-- Profile section -->
+      <section class="profile-section">
+        <div class="profile-top">
+          <div class="user-photo" id="userPhoto"></div>
+
+          <!-- Actions next to profile image -->
+          <div class="actions">
+            <button id="star" aria-pressed="false"><span>⭐</span>Star</button>
+            <button data-action="Gift"><span>🎁</span>Gift</button>
+            <button id="meet"><span>▶</span>Meet</button>
+            <button data-action="Message"><span>✉️</span>Message</button>
+            <button id="share"><span>🔗</span>Share</button>
+          </div>
+        </div>
+
         <p class="bio clamped" id="bio"></p>
         <button class="more" id="more" aria-expanded="false">More</button>
+
+        <!-- SNS accounts -->
+        <nav class="sns" aria-label="Social accounts">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener"
+            >Instagram</a
+          >
+          <a href="https://www.youtube.com/" target="_blank" rel="noopener"
+            >YouTube</a
+          >
+          <a href="https://www.tiktok.com/" target="_blank" rel="noopener"
+            >TikTok</a
+          >
+          <a href="https://x.com/" target="_blank" rel="noopener">X</a>
+        </nav>
       </section>
 
-      <!-- Actions -->
-      <div class="actions">
-        <button id="star" aria-pressed="false"><span>⭐</span>Star</button>
-        <button data-action="Gift"><span>🎁</span>Gift</button>
-        <button id="meet"><span>▶️</span>Meet</button>
-        <button data-action="Message"><span>💬</span>Message</button>
-        <button id="share"><span>🔗</span>Share</button>
-      </div>
-
-      <!-- SNS accounts -->
-      <nav class="sns" aria-label="Social accounts">
-        <a href="https://www.instagram.com/" target="_blank" rel="noopener"
-          >Instagram</a
-        >
-        <a href="https://www.youtube.com/" target="_blank" rel="noopener"
-          >YouTube</a
-        >
-        <a href="https://www.tiktok.com/" target="_blank" rel="noopener"
-          >TikTok</a
-        >
-        <a href="https://x.com/" target="_blank" rel="noopener">X</a>
-      </nav>
-
-      <!-- Posts and media -->
-      <div class="tabs">
-        <button id="postTab" aria-pressed="true"></button>
-        <button id="mediaTab" aria-pressed="false"></button>
-      </div>
-      <section id="posts"></section>
-      <section id="media" class="media-grid" hidden></section>
+      <!-- Posts and media section -->
+      <section class="feed-section">
+        <div class="tabs">
+          <button id="postTab" aria-pressed="true"></button>
+          <button id="mediaTab" aria-pressed="false"></button>
+        </div>
+        <section id="posts"></section>
+        <section id="media" class="media-grid" hidden></section>
+      </section>
     </main>
   </body>
 </html>

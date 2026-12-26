@@ -43,11 +43,11 @@ button { cursor: pointer; }
 main { padding-block: var(--space-y) 110px; }
 
 /* ===== 3. Header ===== */
-#homePage .top { display: flex; justify-content: space-between; align-items: center; padding-block: var(--header-y); }
-#homePage .logo { font-size: 25px; font-weight: 900; letter-spacing: -1px; color: var(--accent); }
-#homePage .right { display: flex; gap: var(--gap); }
-#homePage .icon-button { width: 40px; height: 40px; border-radius: 50%; background: var(--sub); font-size: 18px; }
-#homePage .avatar { background: linear-gradient(135deg, #ff9ac1, #6b3df5); color: #fff; font-size: 16px; font-weight: 700; }
+.top { display: flex; justify-content: space-between; align-items: center; padding-block: var(--header-y); }
+.logo { font-size: 25px; font-weight: 900; letter-spacing: -1px; color: var(--accent); }
+.right { display: flex; gap: var(--gap); }
+.icon-button { width: 40px; height: 40px; border-radius: 50%; background: var(--sub); font-size: 18px; }
+.avatar { background: linear-gradient(135deg, #ff9ac1, #6b3df5); color: #fff; font-size: 16px; font-weight: 700; }
 
 /* ===== 4. Profile menu ===== */
 #homePage #profileMenu {

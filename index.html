@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>myfanmeet.com</title>
     <link rel="stylesheet" href="index.css" />
     <script src="index.js" defer></script>
@@ -13,14 +16,38 @@
       <div class="logo">Myfanmeet</div>
       <div class="right">
         <button class="icon-button" id="theme"></button>
-        <button class="icon-button avatar" aria-label="My profile">Me</button>
+        <button
+          class="icon-button avatar"
+          popovertarget="profileMenu"
+          aria-label="My profile"
+        >
+          Me
+        </button>
       </div>
     </header>
+    <div id="profileMenu" popover>
+      <button>👤 Profile</button>
+      <button>💬 Messages <span class="badge">3</span></button>
+      <button>👛 Wallet</button>
+      <button>📅 Meetings</button>
+      <button>⭐ Stars</button>
+      <button>🔔 Notifications</button>
+      <hr />
+      <button>⚙️ Settings</button>
+      <hr />
+      <button>🚪 Log out</button>
+    </div>
 
     <!-- Search and filter -->
     <div class="bar">
       <div class="wrap search-row">
-        <input class="search" id="q" type="search" placeholder="Search" aria-label="Search" />
+        <input
+          class="search"
+          id="q"
+          type="search"
+          placeholder="Search"
+          aria-label="Search"
+        />
         <button class="pill" id="filter" aria-expanded="false">⚙ Filter</button>
       </div>
       <div class="wrap chips" id="chips"></div>

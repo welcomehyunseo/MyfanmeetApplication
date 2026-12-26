@@ -1,21 +1,68 @@
 /* Colors, spacing, font and base styles come from index.css */
 
-.page {
+/* ===== Shared styles ===== */
+#profilePage .back,
+#profilePage .user-photo,
+#profilePage .media-grid div {
+  display: grid;
+  place-items: center;
+}
+
+#profilePage .title,
+#profilePage .stats,
+#profilePage .sns {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#profilePage .title,
+#profilePage .stats {
+  align-items: baseline;
+}
+
+#profilePage .actions button,
+#profilePage .tabs button,
+#profilePage .sns a {
+  border-radius: 22px;
+  background: var(--sub);
+  font-weight: 700;
+}
+
+#profilePage .more,
+#profilePage .post-actions button {
+  font-weight: 700;
+}
+
+#profilePage .user-photo,
+#profilePage .media-grid div {
+  color: #fff;
+  font-weight: 800;
+}
+
+#profilePage .title h1,
+#profilePage .stats b {
+  color: var(--fg);
+}
+
+#profilePage .title h1,
+#profilePage #userRegion {
+  white-space: nowrap;
+}
+
+/* ===== Layout ===== */
+#profilePage .page {
   max-width: 720px;
 }
 
 /* ===== 1. Header ===== */
-.profile-header {
+#profilePage .profile-header {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 40px;
   align-items: center;
   gap: 12px;
   padding-block: var(--header-y);
 }
-.back {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+#profilePage .back {
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -25,146 +72,128 @@
   line-height: 1;
   text-decoration: none;
 }
-.title {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
+#profilePage .title {
   column-gap: var(--gap);
   min-width: 0;
   color: var(--mute);
   font-size: 12px;
   line-height: 1;
 }
-.title h1 {
-  color: var(--fg);
+#profilePage .title h1 {
   font-size: 18px;
-  white-space: nowrap;
 }
-#userRegion {
-  white-space: nowrap;
-}
-.stats {
-  display: flex;
+#profilePage .stats {
   flex-basis: 100%;
-  flex-wrap: wrap;
-  align-items: baseline;
   gap: 5px;
   line-height: 1.3;
 }
-.stats b {
-  color: var(--fg);
-}
 
 /* ===== 2. Photo and introduction ===== */
-.user-photo {
-  display: grid;
-  place-items: center;
+#profilePage .user-photo {
   width: 120px;
   height: 120px;
   margin: var(--space-y) 0 12px;
   border-radius: 50%;
   background: linear-gradient(135deg, #ff9ac1, #6b3df5);
-  color: #fff;
   font-size: 48px;
-  font-weight: 800;
 }
-.bio {
+#profilePage .bio {
   line-height: 1;
 }
-.bio.clamped {
+#profilePage .bio.clamped {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
-.more {
+#profilePage .more {
   padding-bottom: 3px;
   color: var(--accent);
-  font-weight: 700;
 }
 
 /* ===== 3. Actions ===== */
-.actions {
+#profilePage .actions {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: var(--gap);
   margin-block: var(--space-y) 16px;
 }
-.actions button {
+#profilePage .actions button {
   padding: 10px 0;
-  border-radius: 22px;
-  background: var(--sub);
   font-size: 12px;
-  font-weight: 700;
 }
-.actions button[aria-pressed="true"] {
+#profilePage .actions button[aria-pressed="true"] {
   background: #facc15;
   color: #141216;
 }
-.actions span {
+#profilePage .actions span {
   display: block;
   font-size: 22px;
 }
 
 /* ===== 4. SNS ===== */
-.sns {
-  display: flex;
-  flex-wrap: wrap;
+#profilePage .sns {
   gap: var(--gap);
   margin-bottom: 20px;
 }
-.sns a {
+#profilePage .sns a {
   padding: 7px 14px;
-  border-radius: 18px;
-  background: var(--sub);
   color: var(--fg);
   font-size: 13px;
-  font-weight: 700;
   text-decoration: none;
 }
 
 /* ===== 5. Tabs ===== */
-.tabs {
+#profilePage .tabs {
   display: flex;
   gap: var(--gap);
   margin-bottom: 12px;
 }
-.tabs button {
+#profilePage .tabs button {
   flex: 1;
   padding: 12px;
-  border-radius: 22px;
-  background: var(--sub);
   color: var(--mute);
-  font-weight: 700;
 }
-.tabs button[aria-pressed="true"] {
+#profilePage .tabs button[aria-pressed="true"] {
   background: var(--fg);
   color: var(--bg);
 }
 
 /* ===== 6. Posts and media ===== */
-.post {
-  margin-bottom: var(--gap);
-  padding: 14px;
-  border-radius: 18px;
-  background: var(--sub);
+#profilePage .post {
+  overflow: hidden;
+  margin-bottom: 16px;
+  border-radius: 0;
 }
-.post small {
-  color: var(--mute);
+#profilePage .post-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: var(--mute);
 }
-.media-grid {
+#profilePage .post > p {
+  padding: 0 0px 4px;
+  line-height: 1.4;
+}
+#profilePage .post-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 0px 12px;
+}
+#profilePage .post-actions small {
+  margin-left: auto;
+}
+#profilePage .media-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--gap);
 }
-.media-grid[hidden] {
+#profilePage .media-grid[hidden] {
   display: none;
 }
-.media-grid div {
-  display: grid;
-  place-items: center;
+#profilePage .media-grid div {
   aspect-ratio: 1;
   border-radius: 18px;
-  color: #fff;
-  font-weight: 800;
 }

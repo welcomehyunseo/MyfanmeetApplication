@@ -1,174 +1,130 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <title>myfanmeet.com</title>
+    <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <style>
-      :root {
-        --cyan: #00bcd4;
-        --cyan-d: #0097a7;
-        --cyan-l: #e0f7fa;
-        --ink: #16323a;
-        --mute: #6b858c;
-        --line: #e6f1f3;
-        color-scheme: light;
-        box-sizing: border-box;
-        padding-top: env(safe-area-inset-top, 0px);
-        padding-bottom: env(safe-area-inset-bottom, 0px);
-      }
-      * {
-        box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent; /* 모바일 탭 하이라이트 제거 */
-      }
-
-      html {
-        scroll-padding-top: env(safe-area-inset-top, 0px);
-      }
-      body {
-        margin: 0;
-        background: #fff;
-        color: var(--ink);
-        font-family:
-          system-ui,
-          -apple-system,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0 0 auto;
-        height: env(safe-area-inset-top, 0px);
-        background: #fff;
-        z-index: 10;
-      }
-      #app {
-        max-width: 640px;
-        margin: 0 auto;
-        position: fixed;
-        inset: 0;
-        
-        overflow: hidden; /* 껍데기는 스크롤 안 함 */
-      }
-      .page-wrap {
-        background: #fff;
-        position: absolute;
-        padding-bottom: 244px;;
-        inset: 0;
-        overflow-y: auto;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior: contain; /* 스크롤 끝에서 아래 페이지로 전파 방지 */
-      }
-      #page-loader {
-        position: fixed;
-        inset: 0;
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: 14px;
-        background: #fff;
-        /*z-index: var(--max-z-index, 999999999);*/
-        transition: opacity 0.3s;
-      }
-      #page-loader.hide {
-        opacity: 0;
-        pointer-events: none;
-      }
-      .page-loader-logo {
-        width: 72px;
-        height: 72px;
-        border-radius: 22px;
-        display: grid;
-        place-items: center;
-        color: #fff;
-        background: linear-gradient(135deg, var(--cyan), var(--cyan-d));
-        box-shadow: 0 8px 24px rgba(0, 188, 212, 0.35);
-        animation: page-loader-pulse 1.2s ease-in-out infinite;
-      }
-      .page-loader-logo svg {
-        width: 38px;
-        height: 38px;
-      }
-      .page-loader-name {
-        font-size: 20px;
-        font-weight: 700;
-        color: var(--ink);
-        letter-spacing: 0.5px;
-      }
-      @keyframes page-loader-pulse {
-        0%,
-        100% {
-          transform: scale(1);
-        }
-        50% {
-          transform: scale(1.08);
-        }
-      }
-
-      .toast {
-        position: fixed;
-        left: 50%;
-        bottom: calc(24px + env(safe-area-inset-bottom, 0px));
-        transform: translateX(-50%) translateY(20px);
-        background: var(--ink);
-        color: #fff;
-        padding: 10px 16px;
-        border-radius: 12px;
-        font-size: 14px;
-        opacity: 0;
-        transition: 0.25s;
-        pointer-events: none;
-        z-index: var(--max-z-index);
-      }
-      .toast.show {
-        opacity: 1;
-        transform: translateX(-50%);
-      }
-    </style>
-    <link rel="stylesheet" href="pages.css" />
-    <link rel="stylesheet" href="profile.css" />
-    <link rel="stylesheet" href="home.css" />
+    <title>myfanmeet.com</title>
+    <link rel="stylesheet" href="index.css" />
   </head>
   <body>
-    <div id="page-loader" aria-label="Loading">
-      <div class="page-loader-logo">
-        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
-  <defs>
-    <path id="mf-heart"
-      d="M0 1.5C-2.2 0 -1.8 -1.4 -0.8 -1.4C-0.3 -1.4 0 -1 0 -0.7C0 -1 0.3 -1.4 0.8 -1.4C1.8 -1.4 2.2 0 0 1.5Z"/>
-  </defs>
-
-  <!-- 가운데 별 -->
-  <path d="M12 6.5L13.35 10.14L17.23 10.3L14.19 12.71L15.23 16.45L12 14.3L8.77 16.45L9.81 12.71L6.77 10.3L10.65 10.14Z"
-        stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-
-  <!-- 주위 하트들 -->
-  <use href="#mf-heart" transform="translate(4 4.5) scale(1.1)"/>
-  <use href="#mf-heart" transform="translate(20 5) scale(0.85)"/>
-  <use href="#mf-heart" transform="translate(3 13) scale(0.8)"/>
-  <use href="#mf-heart" transform="translate(21 13.5) scale(1)"/>
-  <use href="#mf-heart" transform="translate(7 20) scale(0.9)"/>
-  <use href="#mf-heart" transform="translate(17.5 20) scale(1.1)"/>
-</svg>
+    <header class="wrap top">
+      <div class="logo">Myfanmeet</div>
+      <div class="right">
+        <button class="theme" id="theme"></button>
+        <button class="avatar" aria-label="My profile">Me</button>
       </div>
-      <div class="page-loader-name">Myfanmeet</div>
+    </header>
+    <div class="bar">
+      <div class="wrap">
+        <input
+          class="search"
+          id="q"
+          type="search"
+          placeholder="Search artists, fan meetings"
+          aria-label="Search"
+        /><button class="pill" id="filter" aria-expanded="false">⚙ Filter</button>
+      </div>
+      <div class="wrap chips" id="chips"></div>
     </div>
-    <div id="app"></div>
-    <div class="toast" id="toast"></div>
-
-    <script src="const.js" defer></script>
-    <script src="utils.js" defer></script>
-    <script src="icons.js" defer></script>
-    <script src="pages.js" defer></script>
-
-    <script src="home.js" defer></script>
-    <script src="profile.js" defer></script>
-
-    <script src="index.js" defer></script>
+    <main class="wrap">
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden>
+        No results found. Try a different search term.
+      </p>
+    </main>
+    <script>
+      // [title, category, height/width ratio, color 1, color 2, image URL (optional)]
+      const data = [
+        ["Christmas Fan Meeting", "Fan Meeting", 1.45, "#b3202e", "#e8a23a"],
+        ["Seoul Street Shoot", "Photoshoot", 1.15, "#4d6274", "#b9a58f"],
+        ["Stage Fancam", "Concert", 1.25, "#3b1c8c", "#e0489b"],
+        ["Short Hair Collection", "Photoshoot", 1.45, "#222", "#8d8d99"],
+        ["Year-End Concert", "Concert", 0.95, "#0d3b66", "#3fb6c6"],
+        ["Fan Signing", "Fan Meeting", 1.3, "#e2587a", "#f7b267"],
+        ["Behind the Scenes", "Photoshoot", 1, "#2f5d46", "#a9c47f"],
+        ["Birthday Cafe", "Fan Meeting", 1.4, "#7a4b32", "#e3b98a"],
+        ["New Year Greetings", "Fan Meeting", 1.1, "#8e2de2", "#ff7e5f"],
+        ["Outdoor Busking", "Concert", 1.35, "#1f4037", "#59c2a0"],
+        ["Season's Greetings", "Photoshoot", 1.2, "#355c9a", "#d7a9e3"],
+        ["Encore Stage", "Concert", 1.05, "#8a1538", "#ff6a3d"],
+      ];
+      const $ = (id) => document.getElementById(id);
+      let cat = "All";
+      data.forEach(([t, c, r, a, b, src]) => {
+        const el = document.createElement("article");
+        el.className = "card";
+        el.dataset.t = t + " " + c;
+        el.dataset.c = c;
+        el.innerHTML = `<div class="photo" style="aspect-ratio:1/${r};background:${src ? `url('${src}') center/cover` : `linear-gradient(160deg,${a},${b})`}">${t}</div><div class="meta"><span>${c}</span><button aria-label="Save ${t}" aria-pressed="false">♥</button></div>`;
+        el.querySelector("button").onclick = (e) =>
+          e.target.setAttribute(
+            "aria-pressed",
+            e.target.getAttribute("aria-pressed") !== "true",
+          );
+        $("grid").append(el);
+      });
+      function apply() {
+        const q = $("q").value.trim().toLowerCase();
+        let n = 0;
+        document.querySelectorAll(".card").forEach((el) => {
+          const ok =
+            (cat === "All" || el.dataset.c === cat) &&
+            el.dataset.t.toLowerCase().includes(q);
+          el.hidden = !ok;
+          if (ok) n++;
+        });
+        $("empty").hidden = n > 0;
+      }
+      ["All", "Fan Meeting", "Concert", "Photoshoot"].forEach((c) => {
+        const b = document.createElement("button");
+        b.textContent = c;
+        b.setAttribute("aria-pressed", c === cat);
+        b.onclick = () => {
+          cat = c;
+          [...$("chips").children].forEach((x) =>
+            x.setAttribute("aria-pressed", x === b),
+          );
+          apply();
+        };
+        $("chips").append(b);
+      });
+      const root = document.documentElement;
+      function setTheme(t) {
+        root.dataset.theme = t;
+        const dark = t === "dark";
+        $("theme").textContent = dark ? "☀️" : "🌙";
+        $("theme").setAttribute(
+          "aria-label",
+          dark ? "Switch to light mode" : "Switch to dark mode",
+        );
+      }
+      let saved;
+      try {
+        saved = localStorage.getItem("theme");
+      } catch (e) {}
+      setTheme(
+        saved ||
+          root.dataset.theme ||
+          (matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"),
+      );
+      $("theme").onclick = () => {
+        const t = root.dataset.theme === "dark" ? "light" : "dark";
+        setTheme(t);
+        try {
+          localStorage.setItem("theme", t);
+        } catch (e) {}
+      };
+      $("q").oninput = apply;
+      $("filter").onclick = () =>
+        $("filter").setAttribute(
+          "aria-expanded",
+          $("chips").classList.toggle("open"),
+        );
+    </script>
   </body>
 </html>

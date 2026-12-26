@@ -193,7 +193,16 @@
 #profilePage .media-grid[hidden] {
   display: none;
 }
-#profilePage .media-grid div {
-  aspect-ratio: 1;
-  border-radius: 18px;
+#profilePage .media-grid > div {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 0px;
+  overflow: hidden;
+  min-width: 0; /* 그리드 항목이 내용물 때문에 늘어나는 것 방지 */
+}
+#profilePage .media-grid > div img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }

@@ -75,7 +75,13 @@ $("posts").innerHTML = posts
   })
   .join("");
 $("media").innerHTML = mediaColors
-  .map((color, i) => `<div style="background:${color}">${i + 1}</div>`)
+  .map((color, i) => {
+    const photo = `https://picsum.photos/seed/media-${i}-${randomInt(1, 100000)}/600/600`;
+    return `
+    <div class="media-item" style="background:${color}">
+      <img src="${photo}" alt="Media photo ${i + 1}" loading="lazy" />
+    </div>`;
+  })
   .join("");
 
 // ===== 3. Buttons =====

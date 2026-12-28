@@ -21,15 +21,15 @@ const $ = (id) => document.getElementById(id);
 let selectedCategory = "All";
 
 const gifs = [
-  "media/20261227_195317.gif",
-  "media/20261227_195554.gif",
-  "media/20261227_201725.gif",
-  "media/20261227_200456.gif",
-  "media/20261227_200504.gif",
-  "media/Hgvscsvt818292.gif",
-  "media/AI 찡스 - 아이스크림의 노래_3(1).gif",
-  "media/AI 찡스 - 아이스크림의 노래_4(1).gif",
-  "media/Hwajung(1).gif",
+  "assets/20261227_195317.gif",
+  "assets/20261227_195554.gif",
+  "assets/20261227_200456.gif",
+  "assets/20261227_200504.gif",
+  "assets/20261227_201725.gif",
+  "assets/AI 찡스 - 아이스크림의 노래_3(1).gif",
+  "assets/AI 찡스 - 아이스크림의 노래_4(1).gif",
+  "assets/Hgvscsvt818292.gif",
+  "assets/Hwajung(1).gif",
 ].sort(() => Math.random() - 0.5);
 let gifIndex = 0;
 

@@ -1,18 +1,62 @@
+const peopleIcon = `
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true"
+    style="vertical-align:-3px; margin-right:4px">
+    <circle cx="9" cy="8" r="4"/>
+    <path d="M2 21a7 7 0 0 1 14 0"/>
+    <path d="M16 4a4 4 0 0 1 0 8M18 14.5a7 7 0 0 1 4 6.5"/>
+  </svg>`;
+const lockIcon = `
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>
+    <circle cx="12" cy="12" r="3"/>
+    <path d="M3 3l18 18"/>
+  </svg>`;
+
+const formatCheers = (n) =>
+  new Intl.NumberFormat("en-US", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+    roundingMode: "trunc", // 실제보다 많아 보이지 않게 버림
+  }).format(n);
+
 // ===== 1. Data =====
-const card = (title, category, name, ratio, viewers, capacity, price) => ({
-  title, category, name, ratio, viewers, capacity, price,
+const card = (
+  title,
+  category,
+  name,
+  ratio,
+  viewers,
+  capacity,
+  total,
+  isPrivate = false,
+) => ({
+  title,
+  category,
+  name,
+  ratio,
+  viewers,
+  capacity,
+  total,
+  isPrivate,
 });
 
 const cards = [
-  card("Christmas Fan Meeting", "Fan Meeting", "Mina", 1.45, 6, 10, 10),
-  card("Seoul Street Shoot", "Photoshoot", "Yuki", 1.15, 4, 8, 8),
-  card("Short Hair Collection", "Singing", "Emma", 1.45, 1, 5, 15),
-  card("Year-End Concert", "Concert", "Sofia", 0.95, 9, 10, 20),
-  card("Fan Signing", "Fan Meeting", "Chloe", 1.3, 0, 3, 30),
-  card("Birthday Cafe", "Just Chatting", "Linh", 1.4, 5, 6, 5),
-  card("New Year Greetings", "Fan Meeting", "Putri", 1.1, 2, 2, 25),
-  card("Outdoor Busking", "Concert", "Isabela", 1.35, 0, 10, 2),
-  card("Encore Stage", "Concert", "Angel", 1.05, 0, 1, 50),
+  card("Christmas Fan Meeting", "Fan Meeting", "Mina", 1.45, 6, 10, 1250),
+  card("Seoul Street Shoot", "Photoshoot", "Yuki", 1.15, 4, 8, 640),
+  card("Short Hair Collection", "Singing", "Emma", 1.45, 1, 5, 315),
+  card("Birthday Cafe", "Just Chatting", "Linh", 1.4, 5, 6, 425, true),
+  card("Outdoor Busking", "Concert", "Isabela", 1.35, 0, 10, 0, true),
+  card("Year-End Concert", "Concert", "Sofia", 0.95, 9, 10, 3480),
+  card("Fan Signing", "Fan Meeting", "Chloe", 1.3, 0, 3, 0),
+  card("Birthday Cafe", "Just Chatting", "Linh", 1.4, 5, 6, 425),
+  card("Short Hair Collection", "Singing", "Emma", 1.45, 1, 5, 315, true),
+  card("New Year Greetings", "Fan Meeting", "Putri", 1.1, 2, 2, 900),
+  card("Outdoor Busking", "Concert", "Isabela", 1.35, 0, 10, 0),
+  card("Encore Stage", "Concert", "Angel", 1.05, 0, 1, 0),
 ];
 
 const categories = ["All", "Just Chatting", "Concert", "Singing"];
@@ -34,23 +78,38 @@ const gifs = [
 let gifIndex = 0;
 
 // ===== 2. Photo cards =====
-function createCard({ title, category, name, ratio, viewers, capacity, price }) {
+function createCard({
+  title,
+  category,
+  name,
+  ratio,
+  viewers,
+  capacity,
+  total,
+  isPrivate,
+}) {
   const element = document.createElement("article");
   element.className = "card";
   element.dataset.category = category;
   element.dataset.searchText = `${title} ${category} ${name}`.toLowerCase();
 
-  const gif = gifs[gifIndex++ % gifs.length];
-  
+  const background = isPrivate
+    ? "#555"
+    : `#555 url('${gifs[gifIndex++ % gifs.length]}') center/cover`;
+
   element.innerHTML = `
-    <button class="photo" style="aspect-ratio:1/${ratio}; background:#555 url('${gif}') center/cover">
+    <button class="photo" style="position:relative; aspect-ratio:1/${ratio}; background:${background}">
+      ${isPrivate ? `
+        <span style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px">
+          ${lockIcon}
+        </span>` : ""}
       ${title}
     </button>
     <div class="meta">
       <strong>${name}</strong>
       <div class="row">
-        <span>${viewers}/${capacity}</span>
-        <span>${price} Cheers/min</span>
+        <span>${peopleIcon}${viewers}/${capacity}</span>
+        <span>${formatCheers(total)} Cheers</span>
       </div>
     </div>`;
 

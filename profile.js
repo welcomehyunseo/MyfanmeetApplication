@@ -1,17 +1,17 @@
 // ===== 1. Sample data =====
 const userList = [
-  ["Mina", "🇰🇷 Seoul, Korea", "online"],
-  ["Yuki", "🇯🇵 Tokyo, Japan", "busy"],
-  ["Lina", "🇹🇭 Bangkok, Thailand", "offline"],
-  ["Emma", "🇺🇸 Los Angeles, United States", "online"],
-  ["Sofia", "🇪🇸 Madrid, Spain", "busy"],
-  ["Chloe", "🇫🇷 Paris, France", "online"],
-  ["Mei", "🇹🇼 Taipei, Taiwan", "offline"],
-  ["Linh", "🇻🇳 Ho Chi Minh City, Vietnam", "online"],
-  ["Putri", "🇮🇩 Jakarta, Indonesia", "busy"],
-  ["Isabela", "🇧🇷 São Paulo, Brazil", "online"],
-  ["Olivia", "🇬🇧 London, United Kingdom", "offline"],
-  ["Angel", "🇵🇭 Manila, Philippines", "online"],
+  ["Mina", "online"],
+  ["Yuki", "busy"],
+  ["Lina", "offline"],
+  ["Emma", "online"],
+  ["Sofia", "busy"],
+  ["Chloe", "online"],
+  ["Mei", "offline"],
+  ["Linh", "online"],
+  ["Putri", "busy"],
+  ["Isabela", "online"],
+  ["Olivia", "offline"],
+  ["Angel", "online"],
 ];
 const bios = [
   "I love singing and chatting with fans. I usually go live on weekend evenings, so come and say hello!",
@@ -42,8 +42,8 @@ const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
 
 // use the name from the address, or pick a random user
 const requested = new URLSearchParams(location.search).get("name");
-const [name, region, status] = userList.find((u) => u[0] === requested) || pick(userList);
-const user = { region, status, stars: randomInt(500, 50000) };
+const [name, status] = userList.find((u) => u[0] === requested) || pick(userList);
+const user = { status, stars: randomInt(500, 50000) };
 
 const days = shuffle([...Array(26).keys()]).slice(0, randomInt(2, 6)).sort((a, b) => b - a);
 const texts = shuffle(postTexts);
@@ -53,7 +53,6 @@ const mediaColors = Array.from({ length: randomInt(3, 15) }, () => `hsl(${random
 // ===== 2. Fill the page =====
 document.title = `${name} | myfanmeet.com`;
 $("userName").textContent = name;
-$("userRegion").textContent = user.region;
 $("userPhoto").textContent = name[0];
 $("userPhoto").style.background = `linear-gradient(135deg, hsl(${randomInt(0, 359)} 75% 70%), hsl(${randomInt(0, 359)} 70% 55%))`;
 $("bio").textContent = `Hi, I'm ${name}! ${pick(bios)}`;
@@ -146,11 +145,6 @@ showStars();
 document.querySelectorAll("[data-action]").forEach((button) => {
   button.onclick = () => alert(`${button.dataset.action}: coming soon`);
 });
-
-$("meet").onclick = () => {
-  if (user.status === "online") location.href = `../call.html?name=${encodeURIComponent(name)}`;
-  else alert(`${name} is not available right now.`);
-};
 
 $("share").onclick = async () => {
   try {

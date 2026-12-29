@@ -8,19 +8,6 @@
   place-items: center;
 }
 
-#profilePage .title,
-#profilePage .stats,
-#profilePage .sns {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-#profilePage .title,
-#profilePage .stats {
-  align-items: baseline;
-}
-
-#profilePage .actions button,
 #profilePage .tabs button,
 #profilePage .sns a {
   border-radius: 22px;
@@ -28,25 +15,10 @@
   font-weight: 700;
 }
 
-#profilePage .more,
-#profilePage .post-actions button {
-  font-weight: 700;
-}
-
 #profilePage .user-photo,
 #profilePage .media-grid div {
   color: #fff;
   font-weight: 800;
-}
-
-#profilePage .title h1,
-#profilePage .stats b {
-  color: var(--fg);
-}
-
-#profilePage .title h1,
-#profilePage #userRegion {
-  white-space: nowrap;
 }
 
 /* ===== Layout ===== */
@@ -62,6 +34,7 @@
   gap: 12px;
   padding-block: var(--header-y);
 }
+
 #profilePage .back {
   width: 40px;
   height: 40px;
@@ -72,23 +45,57 @@
   line-height: 1;
   text-decoration: none;
 }
+
 #profilePage .title {
-  column-gap: var(--gap);
+  display: flex;
+  flex-direction: column;
+  align-items: baseline;
   min-width: 0;
   color: var(--mute);
   font-size: 12px;
   line-height: 1;
 }
+
 #profilePage .title h1 {
+  color: var(--fg);
   font-size: 18px;
 }
-#profilePage .stats {
-  flex-basis: 100%;
-  gap: 5px;
-  line-height: 1.3;
+
+#profilePage .title h1,
+#profilePage #userRegion {
+  white-space: nowrap;
 }
 
-/* ===== 2. Profile section (Photo, Actions, Bio, SNS) ===== */
+#profilePage .stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: 12px;
+  margin-top: 1px;
+}
+
+#profilePage .stats span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+#profilePage .stats b {
+  color: var(--fg);
+  font-size: 13px;
+}
+
+#profilePage .stats .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ===== 2. Profile section ===== */
 #profilePage .profile-section {
   padding-bottom: 20px;
   border-bottom: 1px solid var(--sub);
@@ -103,8 +110,8 @@
 
 #profilePage .user-photo {
   flex-shrink: 0;
-  width: 120px;
-  height: 120px;
+  width: 133px;
+  height: 133px;
   border-radius: 50%;
   background: linear-gradient(135deg, #ff9ac1, #6b3df5);
   font-size: 48px;
@@ -113,31 +120,32 @@
 #profilePage .bio {
   margin: 12px 0 6px;
   line-height: 1.5;
-  
 }
+
 #profilePage .bio.clamped {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
 }
+
 #profilePage .more {
   color: #5ea2d9;
+  font-weight: 700;
 }
 
-/* ===== 3. Actions (next to profile photo) ===== */
+/* ===== 3. Actions (next to the profile photo) ===== */
 #profilePage .actions {
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 173px;
 }
 
-/* Base style for secondary action buttons (icon + text in a row) */
 #profilePage .actions button {
-  flex: 0 0 auto;
   display: flex;
-  flex-direction: row;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   gap: 6px;
@@ -169,42 +177,14 @@
   transform: scale(0.96);
 }
 
-/* Primary hero button: Meet (always full width on the first row) */
-#profilePage #meet {
-  flex: 1 0 100%;
-  order: -1;
-  gap: 8px;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #ff5fa2, #7c3aed);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.32);
-}
-
-#profilePage #meet span {
-  font-size: 15px;
-}
-
-#profilePage #meet:hover {
-  box-shadow: 0 8px 22px rgba(255, 95, 162, 0.42);
-}
-
-/* Active / Starred state */
-#profilePage #star[aria-pressed="true"] {
-  border-color: #eab308;
-  background: linear-gradient(135deg, #fde047, #f59e0b);
-  color: #141216;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
-}
-
-/* ===== 4. SNS ===== */
+/* ===== 4. Social links ===== */
 #profilePage .sns {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--gap);
   margin-top: 14px;
 }
+
 #profilePage .sns a {
   padding: 7px 14px;
   color: var(--fg);
@@ -212,7 +192,7 @@
   text-decoration: none;
 }
 
-/* ===== 5. Feed section (Tabs, Posts, Media) ===== */
+/* ===== 5. Feed section and tabs ===== */
 #profilePage .feed-section {
   padding-top: 20px;
 }
@@ -222,22 +202,25 @@
   gap: var(--gap);
   margin-bottom: 12px;
 }
+
 #profilePage .tabs button {
   flex: 1;
   padding: 12px;
   color: var(--mute);
 }
+
 #profilePage .tabs button[aria-pressed="true"] {
   background: var(--fg);
   color: var(--bg);
 }
 
-/* ===== 6. Posts and media ===== */
+/* ===== 6. Posts ===== */
 #profilePage .post {
   overflow: hidden;
   margin-bottom: 16px;
   border-radius: 0;
 }
+
 #profilePage .post-photo {
   display: block;
   width: 100%;
@@ -245,51 +228,65 @@
   object-fit: cover;
   background: var(--mute);
 }
+
 #profilePage .post > p {
-  padding: 3px 0px 4px;
+  padding: 3px 0 4px;
   line-height: 1.4;
 }
+
 #profilePage .post-actions {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 0 0px 12px;
+  padding: 0 0 12px;
 }
+
+#profilePage .post-actions button {
+  font-weight: 700;
+}
+
 #profilePage .post-actions small {
   margin-left: auto;
 }
+
+/* ===== 7. Media grid ===== */
 #profilePage .media-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--gap);
 }
+
 #profilePage .media-grid[hidden] {
   display: none;
 }
+
 #profilePage .media-grid > div {
   position: relative;
-  aspect-ratio: 1 / 1;
-  border-radius: 0px;
   overflow: hidden;
   min-width: 0;
+  aspect-ratio: 1;
+  border-radius: 0;
 }
-#profilePage .media-grid > div img {
+
+#profilePage .media-grid img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
 }
 
+/* ===== Small screens ===== */
 @media (max-width: 520px) {
   #profilePage .user-photo {
-    width: 88px;
-    height: 88px;
+    width: 113px;
+    height: 113px;
     font-size: 36px;
   }
+
   #profilePage .actions {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 6px;
   }
+
   #profilePage .actions button {
     padding: 5px 8px;
     font-size: 10px;

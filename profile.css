@@ -192,6 +192,58 @@
   text-decoration: none;
 }
 
+/* ===== Live stream ===== */
+#profilePage .stream {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--sub);
+}
+
+#profilePage .stream[hidden] {
+  display: none;
+}
+
+#profilePage .stream-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 200px;
+  gap: 12px;
+}
+
+#profilePage .stream-video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  align-self: start;
+  object-fit: contain;
+  background: #000;
+  box-sizing: border-box;
+border: 3px solid var(--accent); /* Live indicator */
+}
+
+#profilePage .stream-stats {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+#profilePage .stream-stats div {
+  padding: 6px 8px;
+  border-radius: 12px;
+  background: var(--sub);
+}
+
+#profilePage .stream-stats dt {
+  color: var(--mute);
+  font-size: 11px;
+}
+
+#profilePage .stream-stats dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
 /* ===== 5. Feed section and tabs ===== */
 #profilePage .feed-section {
   padding-top: 20px;
@@ -277,6 +329,14 @@
 
 /* ===== Small screens ===== */
 @media (max-width: 520px) {
+  #profilePage .stream-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #profilePage .stream-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   #profilePage .user-photo {
     width: 113px;
     height: 113px;

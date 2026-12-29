@@ -75,6 +75,19 @@
         </nav>
       </section>
 
+      <!-- Live stream: video and live stats -->
+      <section class="stream" id="stream" aria-label="Live stream" hidden>
+        <div class="stream-body">
+          <img class="stream-video" id="streamVideo" alt="Live stream" />
+          <dl class="stream-stats">
+            <div><dt>Viewers</dt><dd id="streamViewers"></dd></div>
+            <div><dt>Stream time</dt><dd id="streamTime"></dd></div>
+            <div><dt>Donations</dt><dd id="streamTotal"></dd></div>
+            <div><dt>Cheers/min</dt><dd id="streamMin"></dd></div>
+          </dl>
+        </div>
+      </section>
+
       <!-- Feed: posts and media tabs -->
       <section class="feed-section">
         <div class="tabs">

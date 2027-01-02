@@ -130,30 +130,10 @@ function startStream() {
   const formatMoney = (amount) => `${formatNumber(Math.round(amount))} Cheers`;
   const pad = (number) => String(number).padStart(2, "0");
 
-  function update() {
-    const seconds = Math.floor((Date.now() - startedAt) / 1000);
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor(seconds / 60) % 60;
-
-    $("streamViewers").textContent = `${formatNumber(viewers)} / ${formatNumber(capacity)}`;
-    $("streamTime").textContent = `${pad(hours)}:${pad(minutes)}:${pad(seconds % 60)}`;
-    $("streamTotal").textContent = formatMoney(totalDonations)
-    $("streamMin").textContent = "100 Cheers"
-  }
-
+  
   $("streamVideo").src = gifs[0];
 
   $("stream").hidden = false;
-  update();
-
-  setInterval(() => {
-    // Simulate viewers and donations changing every 5 seconds
-    if (Math.floor(Date.now() / 1000) % 5 === 0) {
-      viewers = Math.min(capacity, Math.max(0, viewers + randomInt(-10, 15)));
-      totalDonations += randomInt(0, 20);
-    }
-    update();
-  }, 1000);
 }
 
 if (status !== "offline") startStream();

@@ -35,17 +35,6 @@
   padding-block: var(--header-y);
 }
 
-#profilePage .back {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--sub);
-  color: var(--fg);
-  font-size: 15px;
-  line-height: 1;
-  text-decoration: none;
-}
-
 #profilePage .title {
   display: flex;
   flex-direction: column;
@@ -66,39 +55,9 @@
   white-space: nowrap;
 }
 
-#profilePage .stats {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: start;
-  gap: 12px;
-  margin-top: 1px;
-}
-
-#profilePage .stats span {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  line-height: 16px;
-  white-space: nowrap;
-}
-
-#profilePage .stats b {
-  color: var(--fg);
-  font-size: 13px;
-}
-
-#profilePage .stats .icon {
-  width: 14px;
-  height: 14px;
-}
-
 /* ===== 2. Profile section ===== */
 #profilePage .profile-section {
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--sub);
+  padding-bottom: 0px;
 }
 
 #profilePage .profile-top {
@@ -196,8 +155,7 @@
 #profilePage .stream {
   max-width: 720px;
   margin-inline: auto;
-  padding-block: 20px;
-  border-bottom: 1px solid var(--sub);
+  padding-block: 0px;
 }
 
 #profilePage .stream[hidden] {
@@ -208,6 +166,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 200px;
   gap: 12px;
+  padding-top: 20px;
 }
 
 #profilePage .stream-video {
@@ -217,31 +176,7 @@
   object-fit: contain;
   background: #000;
   box-sizing: border-box;
-border: 3px solid var(--accent); /* Live indicator */
-}
-
-#profilePage .stream-stats {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-}
-
-#profilePage .stream-stats div {
-  padding: 6px 8px;
-  border-radius: 12px;
-  background: var(--sub);
-}
-
-#profilePage .stream-stats dt {
-  color: var(--mute);
-  font-size: 11px;
-}
-
-#profilePage .stream-stats dd {
-  margin: 2px 0 0;
-  font-size: 16px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
+  
 }
 
 /* ===== 5. Feed section and tabs ===== */

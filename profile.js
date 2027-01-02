@@ -37,7 +37,6 @@ const postTexts = [
 ];
 
 // ===== 2. Helpers =====
-const $ = (id) => document.getElementById(id);
 const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 const pick = (list) => list[randomInt(0, list.length - 1)];
 const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
@@ -241,39 +240,3 @@ function showTab(tab) {
 
 $("postTab").onclick = () => showTab("post");
 $("mediaTab").onclick = () => showTab("media");
-
-// ===== 9. Theme (shared with the home page) =====
-function setTheme(theme) {
-  const isDark = theme === "dark";
-
-  document.documentElement.dataset.theme = theme;
-  $("theme").textContent = isDark ? "☀️" : "🌙";
-  $("theme").setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-}
-
-let savedTheme;
-try {
-  savedTheme = localStorage.getItem("theme");
-} catch (error) {
-  // Storage is unavailable
-}
-
-const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
-setTheme(savedTheme || (prefersDark ? "dark" : "light"));
-
-$("theme").onclick = () => {
-  const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(theme);
-  try {
-    localStorage.setItem("theme", theme);
-  } catch (error) {
-    // Storage is unavailable
-  }
-};
-
-document.querySelector(".back").addEventListener("click", (e) => {
-  if (history.length > 1) {
-    e.preventDefault(); // index.html로 이동하지 않음
-    history.back();     // 이전 페이지로
-  }
-});

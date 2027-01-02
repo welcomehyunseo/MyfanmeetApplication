@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap");
+
+/* ===== 1. Global variables ===== */
+:root {
+  /* spacing */
+  --space-x: 12px; /* screen left and right */
+  --space-y: 8px; /* sections top and bottom */
+  --header-y: 10px; /* header top and bottom */
+  --gap: 8px; /* between items */
+
+  /* colors */
+  --bg: #fff;
+  --fg: #141216;
+  --sub: #f0eef2;
+  --mute: #6d6874;
+  --accent: #53cac8;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #121015;
+  --fg: #f4f2f7;
+  --sub: #25212b;
+  --mute: #a9a3b2;
+  --accent: #a58bff;
+  color-scheme: dark;
+}
+
+/* ===== 2. Base ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+:root {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Nunito", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: var(--space-x);
+}
+main {
+  padding-block: var(--space-y) 110px;
+}
+.icon-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--sub);
+  font-size: 18px;
+}
+

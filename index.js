@@ -61,7 +61,6 @@ const cards = [
 
 const categories = ["All", "Just Chatting", "Concert", "Singing"];
 
-const $ = (id) => document.getElementById(id);
 let selectedCategory = "All";
 
 const gifs = [
@@ -147,29 +146,9 @@ function createChip(category) {
   return chip;
 }
 
-// ===== 4. Theme =====
-function setTheme(theme) {
-  const isDark = theme === "dark";
-  document.documentElement.dataset.theme = theme;
-  $("theme").textContent = isDark ? "☀️" : "🌙";
-  $("theme").setAttribute(
-    "aria-label",
-    isDark ? "Switch to light mode" : "Switch to dark mode",
-  );
-}
-
-function loadTheme() {
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved) return saved;
-  } catch (e) {}
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
 // ===== 5. Start =====
 $("grid").append(...cards.map(createCard));
 $("chips").append(...categories.map(createChip));
-setTheme(loadTheme());
 
 $("q").oninput = applyFilter;
 $("filter").onclick = () =>
@@ -177,11 +156,3 @@ $("filter").onclick = () =>
     "aria-expanded",
     $("chips").classList.toggle("open"),
   );
-$("theme").onclick = () => {
-  const theme =
-    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  setTheme(theme);
-  try {
-    localStorage.setItem("theme", theme);
-  } catch (e) {}
-};

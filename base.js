@@ -28,7 +28,7 @@ $("theme").onclick = () => {
   } catch (e) {}
 };
 
-document.querySelector(".back").addEventListener("click", (e) => {
+$(".back").addEventListener("click", (e) => {
   if (history.length > 1) {
     e.preventDefault(); 
     history.back();     

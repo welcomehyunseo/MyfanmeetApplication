@@ -270,3 +270,10 @@ $("theme").onclick = () => {
     // Storage is unavailable
   }
 };
+
+document.querySelector(".back").addEventListener("click", (e) => {
+  if (history.length > 1) {
+    e.preventDefault(); // index.html로 이동하지 않음
+    history.back();     // 이전 페이지로
+  }
+});
